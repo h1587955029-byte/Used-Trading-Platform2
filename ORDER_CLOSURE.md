@@ -48,6 +48,14 @@ mvn clean test
 - 幂等重试：同一令牌返回同一订单，库存没有二次扣减。
 - 失败回滚：库存不足时订单数不变，没有新增明细，购物车继续有效。
 
+## 远程验证
+
+- Pull Request: `#1`
+- Workflow: `Java CI / build-and-test`
+- Result: `success`
+- Tests: `5` passed, `0` failed
+- Artifact: `surefire-reports`
+
 ## 尚未完成的外部环节
 
-工作副本已经加入 `.github/workflows/ci.yml`，但代码尚未推送到 GitHub 远程仓库，因此未产生远程 Actions 运行记录、PR 编号和合并截图。
+容器化、云端部署和生产环境可观测性属于阶段 3 工作，不在本次订单闭环补丁范围内。
