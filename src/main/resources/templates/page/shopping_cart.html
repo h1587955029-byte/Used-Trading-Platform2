@@ -18,14 +18,14 @@
 <div class="top_content">
     <div class="publish_product_div">
         <div class="shipping_address" id="10001">
-            <span class="name_info">谢衣服</span><img src="/img/pencil.jpg" class="pencil_icon"/><br/>
-            <span class="address_info"> </span><br/><br/>
+            <span class="name_info">校内面交</span><img src="/img/pencil.jpg" class="pencil_icon"/><br/>
+            <span class="address_info">图书馆门口</span><br/><br/>
             <span class="phone_info">188****1111</span><br/>
             <span class="is_default">默认地址</span><img src="/img/delete_icon.jpg" class="delete_icon"/>
         </div>
         <div class="shipping_address" id="10002">
-            <span class="name_info">wsk</span><img src="/img/pencil.jpg" class="pencil_icon"/><br/>
-            <span class="address_info"> </span><br/><br/>
+            <span class="name_info">校内面交</span><img src="/img/pencil.jpg" class="pencil_icon"/><br/>
+            <span class="address_info">学生公寓东门</span><br/><br/>
             <span class="phone_info">188****1111</span><br/>
             <span class="is_default">默认地址</span><img src="/img/delete_icon.jpg" class="delete_icon"/>
         </div>
@@ -39,9 +39,10 @@
                 <th>总金额</th>
                 <th>编辑</th>
             </tr>
-            <tr class="table_content" th:each="o:${list}">
+            <tr class="table_content" th:each="o:${list}"
+                th:attr="data-cart-id=${o.id},data-sid=${o.sid},data-price=${o.price},data-stock=${o.stock}">
                 <td class="input_checkbox">
-                    <input id="1" type="checkbox" checked="checked" name="checkbox" th:value="${o.sid}"/></td>
+                    <input type="checkbox" checked="checked" name="checkbox" th:value="${o.id}"/></td>
                 <td class="show_img">
                     <img src="/img/home/feature_prodects/cont1.jpg" th:src="${o.image}" th:value="${o.sid}"
                          th:title="${o.name}"/></td>

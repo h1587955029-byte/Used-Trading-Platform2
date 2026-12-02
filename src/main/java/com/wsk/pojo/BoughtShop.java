@@ -16,6 +16,8 @@ public class BoughtShop implements Serializable {
 
     private Integer quantity;
 
+    private Integer ofid;
+
     public Integer getId() {
         return id;
     }
@@ -62,5 +64,13 @@ public class BoughtShop implements Serializable {
 
     public void setQuantity(Integer quantity) {
         this.quantity = quantity;
+    }
+
+    public Integer getOfid() {
+        return ofid;
+    }
+
+    public void setOfid(Integer ofid) {
+        this.ofid = ofid;
     }
 }

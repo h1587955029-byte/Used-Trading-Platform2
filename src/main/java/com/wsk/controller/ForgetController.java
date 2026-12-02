@@ -93,7 +93,7 @@ public class ForgetController {
 
     //check the phone`s code
     private boolean checkCodePhone(String codePhone, HttpServletRequest request) {
-        String trueCodePhone = "1479";
-        return codePhone.equals(trueCodePhone);
+        String trueCodePhone = (String) request.getSession().getAttribute("codePhone");
+        return trueCodePhone != null && codePhone.equals(trueCodePhone);
     }
 }

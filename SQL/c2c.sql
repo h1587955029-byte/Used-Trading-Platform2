@@ -79,6 +79,7 @@ CREATE TABLE `boughtshop` (
                               `uid` int(11) NOT NULL,
                               `sid` int(11) NOT NULL,
                               `quantity` int(11) NOT NULL,
+                              `ofid` int(11) DEFAULT NULL,
                               PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -152,6 +153,9 @@ CREATE TABLE `goodsoforderform` (
                                     `modified` datetime DEFAULT NULL,
                                     `quantity` int(11) NOT NULL,
                                     `display` int(11) NOT NULL DEFAULT '1',
+                                    `name_snapshot` varchar(50) DEFAULT NULL,
+                                    `price_snapshot` decimal(10,2) DEFAULT NULL,
+                                    `subtotal` decimal(10,2) DEFAULT NULL,
                                     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
@@ -170,7 +174,13 @@ CREATE TABLE `orderform` (
                              `uid` int(11) NOT NULL,
                              `address` varchar(255) NOT NULL,
                              `context` varchar(255) DEFAULT NULL,
-                             PRIMARY KEY (`id`)
+                             `order_no` varchar(32) DEFAULT NULL,
+                             `total_amount` decimal(10,2) NOT NULL DEFAULT '0.00',
+                             `status` varchar(20) NOT NULL DEFAULT 'CREATED',
+                             `idempotency_key` varchar(64) DEFAULT NULL,
+                             PRIMARY KEY (`id`),
+                             UNIQUE KEY `uk_orderform_order_no` (`order_no`),
+                             UNIQUE KEY `uk_orderform_idempotency` (`idempotency_key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
 -- ----------------------------

@@ -15,9 +15,17 @@ public class BaseResponse {
 
     private String msg;
 
+    private Object data;
+
     public BaseResponse(int result, String msg) {
         this.result = result;
         this.msg = msg;
+    }
+
+    public BaseResponse(int result, String msg, Object data) {
+        this.result = result;
+        this.msg = msg;
+        this.data = data;
     }
 
     public BaseResponse(int result) {
@@ -42,5 +50,9 @@ public class BaseResponse {
 
     public static BaseResponse success(String msg) {
         return new BaseResponse(1, msg);
+    }
+
+    public static BaseResponse success(String msg, Object data) {
+        return new BaseResponse(1, msg, data);
     }
 }

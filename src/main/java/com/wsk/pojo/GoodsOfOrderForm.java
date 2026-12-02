@@ -1,6 +1,7 @@
 package com.wsk.pojo;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class GoodsOfOrderForm implements Serializable {
@@ -15,6 +16,12 @@ public class GoodsOfOrderForm implements Serializable {
     private Integer quantity;
 
     private Integer display;
+
+    private String nameSnapshot;
+
+    private BigDecimal priceSnapshot;
+
+    private BigDecimal subtotal;
 
     public Integer getId() {
         return id;
@@ -62,5 +69,29 @@ public class GoodsOfOrderForm implements Serializable {
 
     public void setDisplay(Integer display) {
         this.display = display;
+    }
+
+    public String getNameSnapshot() {
+        return nameSnapshot;
+    }
+
+    public void setNameSnapshot(String nameSnapshot) {
+        this.nameSnapshot = nameSnapshot;
+    }
+
+    public BigDecimal getPriceSnapshot() {
+        return priceSnapshot;
+    }
+
+    public void setPriceSnapshot(BigDecimal priceSnapshot) {
+        this.priceSnapshot = priceSnapshot;
+    }
+
+    public BigDecimal getSubtotal() {
+        return subtotal;
+    }
+
+    public void setSubtotal(BigDecimal subtotal) {
+        this.subtotal = subtotal;
     }
 }

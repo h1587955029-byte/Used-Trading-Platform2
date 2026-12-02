@@ -8,6 +8,7 @@
     <result column="uid" property="uid" jdbcType="INTEGER" />
     <result column="sid" property="sid" jdbcType="INTEGER" />
     <result column="quantity" property="quantity" jdbcType="INTEGER" />
+    <result column="ofid" property="ofid" jdbcType="INTEGER" />
   </resultMap>
 
   <sql id="table">
@@ -15,7 +16,7 @@
   </sql>
 
   <sql id="all" >
-    id, modified, state, uid, sid, quantity
+    id, modified, state, uid, sid, quantity, ofid
   </sql>
   <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
     select 
@@ -33,8 +34,8 @@
     select
     <include refid="all"/>
     from<include refid="table"/>
-    where uid = #{0}
-    limit #{1},10
+    where uid = #{uid,jdbcType=INTEGER}
+    limit #{start},10
   </select>
   <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
     delete from<include refid="table"/>
@@ -42,9 +43,10 @@
   </delete>
   <insert id="insert" parameterType="com.wsk.pojo.BoughtShop" >
     insert into<include refid="table"/> (id, modified, state,
-      uid, sid, quantity)
+      uid, sid, quantity, ofid)
     values (#{id,jdbcType=INTEGER}, #{modified,jdbcType=TIMESTAMP}, #{state,jdbcType=INTEGER}, 
-      #{uid,jdbcType=INTEGER}, #{sid,jdbcType=INTEGER}, #{quantity,jdbcType=INTEGER})
+      #{uid,jdbcType=INTEGER}, #{sid,jdbcType=INTEGER}, #{quantity,jdbcType=INTEGER},
+      #{ofid,jdbcType=INTEGER})
   </insert>
   <insert id="insertSelective" parameterType="com.wsk.pojo.BoughtShop" >
     insert into<include refid="table"/>
@@ -67,6 +69,9 @@
       <if test="quantity != null" >
         quantity,
       </if>
+      <if test="ofid != null" >
+        ofid,
+      </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides="," >
       <if test="id != null" >
@@ -86,6 +91,9 @@
       </if>
       <if test="quantity != null" >
         #{quantity,jdbcType=INTEGER},
+      </if>
+      <if test="ofid != null" >
+        #{ofid,jdbcType=INTEGER},
       </if>
     </trim>
   </insert>
@@ -107,6 +115,9 @@
       <if test="quantity != null" >
         quantity = #{quantity,jdbcType=INTEGER},
       </if>
+      <if test="ofid != null" >
+        ofid = #{ofid,jdbcType=INTEGER},
+      </if>
     </set>
     where id = #{id,jdbcType=INTEGER}
   </update>
@@ -117,7 +128,8 @@
       state = #{state,jdbcType=INTEGER},
       uid = #{uid,jdbcType=INTEGER},
       sid = #{sid,jdbcType=INTEGER},
-      quantity = #{quantity,jdbcType=INTEGER}
+      quantity = #{quantity,jdbcType=INTEGER},
+      ofid = #{ofid,jdbcType=INTEGER}
     where id = #{id,jdbcType=INTEGER}
   </update>
 </mapper>
