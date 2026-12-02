@@ -8,6 +8,10 @@
     <result column="uid" property="uid" jdbcType="INTEGER" />
     <result column="address" property="address" jdbcType="VARCHAR" />
     <result column="context" property="context" jdbcType="VARCHAR" />
+    <result column="order_no" property="orderNo" jdbcType="VARCHAR" />
+    <result column="total_amount" property="totalAmount" jdbcType="DECIMAL" />
+    <result column="status" property="status" jdbcType="VARCHAR" />
+    <result column="idempotency_key" property="idempotencyKey" jdbcType="VARCHAR" />
   </resultMap>
 
   <sql id="table">
@@ -15,7 +19,8 @@
   </sql>
 
   <sql id="all" >
-    id, modified, display, uid, address, context
+    id, modified, display, uid, address, context,
+    order_no, total_amount, status, idempotency_key
   </sql>
   <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
     select 
@@ -32,8 +37,15 @@
     select
     <include refid="all"/>
     from <include refid="table"/>
-    where uid = #{0} and display = 1 order by id DESC
-    limit #{1},10
+    where uid = #{uid,jdbcType=INTEGER} and display = 1 order by id DESC
+    limit #{start},10
+  </select>
+  <select id="selectByIdempotencyKey" resultMap="BaseResultMap">
+    select
+    <include refid="all"/>
+    from <include refid="table"/>
+    where idempotency_key = #{idempotencyKey,jdbcType=VARCHAR}
+    limit 1
   </select>
   <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
     delete from <include refid="table"/>
@@ -41,13 +53,16 @@
   </delete>
   <insert id="insert" parameterType="com.wsk.pojo.OrderForm" >
     insert into <include refid="table"/> (id, modified, display,
-      uid, address, context
+      uid, address, context, order_no, total_amount, status, idempotency_key
       )
     values (#{id,jdbcType=INTEGER}, #{modified,jdbcType=TIMESTAMP}, #{display,jdbcType=INTEGER}, 
-      #{uid,jdbcType=INTEGER}, #{address,jdbcType=VARCHAR}, #{context,jdbcType=VARCHAR}
+      #{uid,jdbcType=INTEGER}, #{address,jdbcType=VARCHAR}, #{context,jdbcType=VARCHAR},
+      #{orderNo,jdbcType=VARCHAR}, #{totalAmount,jdbcType=DECIMAL},
+      #{status,jdbcType=VARCHAR}, #{idempotencyKey,jdbcType=VARCHAR}
       )
   </insert>
-  <insert id="insertSelective" parameterType="com.wsk.pojo.OrderForm" >
+  <insert id="insertSelective" parameterType="com.wsk.pojo.OrderForm"
+          useGeneratedKeys="true" keyProperty="id">
     insert into <include refid="table"/>
     <trim prefix="(" suffix=")" suffixOverrides="," >
       <if test="id != null" >
@@ -67,6 +82,18 @@
       </if>
       <if test="context != null" >
         context,
+      </if>
+      <if test="orderNo != null" >
+        order_no,
+      </if>
+      <if test="totalAmount != null" >
+        total_amount,
+      </if>
+      <if test="status != null" >
+        status,
+      </if>
+      <if test="idempotencyKey != null" >
+        idempotency_key,
       </if>
     </trim>
     <trim prefix="values (" suffix=")" suffixOverrides="," >
@@ -88,6 +115,18 @@
       <if test="context != null" >
         #{context,jdbcType=VARCHAR},
       </if>
+      <if test="orderNo != null" >
+        #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="totalAmount != null" >
+        #{totalAmount,jdbcType=DECIMAL},
+      </if>
+      <if test="status != null" >
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="idempotencyKey != null" >
+        #{idempotencyKey,jdbcType=VARCHAR},
+      </if>
     </trim>
   </insert>
   <update id="updateByPrimaryKeySelective" parameterType="com.wsk.pojo.OrderForm" >
@@ -108,6 +147,18 @@
       <if test="context != null" >
         context = #{context,jdbcType=VARCHAR},
       </if>
+      <if test="orderNo != null" >
+        order_no = #{orderNo,jdbcType=VARCHAR},
+      </if>
+      <if test="totalAmount != null" >
+        total_amount = #{totalAmount,jdbcType=DECIMAL},
+      </if>
+      <if test="status != null" >
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="idempotencyKey != null" >
+        idempotency_key = #{idempotencyKey,jdbcType=VARCHAR},
+      </if>
     </set>
     where id = #{id,jdbcType=INTEGER}
   </update>
@@ -118,7 +169,11 @@
       display = #{display,jdbcType=INTEGER},
       uid = #{uid,jdbcType=INTEGER},
       address = #{address,jdbcType=VARCHAR},
-      context = #{context,jdbcType=VARCHAR}
+      context = #{context,jdbcType=VARCHAR},
+      order_no = #{orderNo,jdbcType=VARCHAR},
+      total_amount = #{totalAmount,jdbcType=DECIMAL},
+      status = #{status,jdbcType=VARCHAR},
+      idempotency_key = #{idempotencyKey,jdbcType=VARCHAR}
     where id = #{id,jdbcType=INTEGER}
   </update>
 </mapper>

@@ -8,6 +8,9 @@
         <result column="modified" property="modified" jdbcType="TIMESTAMP"/>
         <result column="quantity" property="quantity" jdbcType="INTEGER"/>
         <result column="display" property="display" jdbcType="INTEGER"/>
+        <result column="name_snapshot" property="nameSnapshot" jdbcType="VARCHAR"/>
+        <result column="price_snapshot" property="priceSnapshot" jdbcType="DECIMAL"/>
+        <result column="subtotal" property="subtotal" jdbcType="DECIMAL"/>
     </resultMap>
 
     <sql id="table">
@@ -15,7 +18,8 @@
     </sql>
 
     <sql id="all">
-        id, ofid, sid, modified, quantity, display
+        id, ofid, sid, modified, quantity, display,
+        name_snapshot, price_snapshot, subtotal
     </sql>
     <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer">
         select
@@ -40,10 +44,13 @@
         insert into
         <include refid="table"/>
         (id, ofid, sid,
-        modified, quantity, display
+        modified, quantity, display,
+        name_snapshot, price_snapshot, subtotal
         )
         values (#{id,jdbcType=INTEGER}, #{ofid,jdbcType=INTEGER}, #{sid,jdbcType=INTEGER},
-        #{modified,jdbcType=TIMESTAMP}, #{quantity,jdbcType=INTEGER}, #{display,jdbcType=INTEGER}
+        #{modified,jdbcType=TIMESTAMP}, #{quantity,jdbcType=INTEGER}, #{display,jdbcType=INTEGER},
+        #{nameSnapshot,jdbcType=VARCHAR}, #{priceSnapshot,jdbcType=DECIMAL},
+        #{subtotal,jdbcType=DECIMAL}
         )
     </insert>
     <insert id="insertSelective" parameterType="com.wsk.pojo.GoodsOfOrderForm">
@@ -68,6 +75,15 @@
             <if test="display != null">
                 display,
             </if>
+            <if test="nameSnapshot != null">
+                name_snapshot,
+            </if>
+            <if test="priceSnapshot != null">
+                price_snapshot,
+            </if>
+            <if test="subtotal != null">
+                subtotal,
+            </if>
         </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="id != null">
@@ -87,6 +103,15 @@
             </if>
             <if test="display != null">
                 #{display,jdbcType=INTEGER},
+            </if>
+            <if test="nameSnapshot != null">
+                #{nameSnapshot,jdbcType=VARCHAR},
+            </if>
+            <if test="priceSnapshot != null">
+                #{priceSnapshot,jdbcType=DECIMAL},
+            </if>
+            <if test="subtotal != null">
+                #{subtotal,jdbcType=DECIMAL},
             </if>
         </trim>
     </insert>
@@ -109,6 +134,15 @@
             <if test="display != null">
                 display = #{display,jdbcType=INTEGER},
             </if>
+            <if test="nameSnapshot != null">
+                name_snapshot = #{nameSnapshot,jdbcType=VARCHAR},
+            </if>
+            <if test="priceSnapshot != null">
+                price_snapshot = #{priceSnapshot,jdbcType=DECIMAL},
+            </if>
+            <if test="subtotal != null">
+                subtotal = #{subtotal,jdbcType=DECIMAL},
+            </if>
         </set>
         where id = #{id,jdbcType=INTEGER}
     </update>
@@ -119,7 +153,10 @@
         sid = #{sid,jdbcType=INTEGER},
         modified = #{modified,jdbcType=TIMESTAMP},
         quantity = #{quantity,jdbcType=INTEGER},
-        display = #{display,jdbcType=INTEGER}
+        display = #{display,jdbcType=INTEGER},
+        name_snapshot = #{nameSnapshot,jdbcType=VARCHAR},
+        price_snapshot = #{priceSnapshot,jdbcType=DECIMAL},
+        subtotal = #{subtotal,jdbcType=DECIMAL}
         where id = #{id,jdbcType=INTEGER}
     </update>
 </mapper>

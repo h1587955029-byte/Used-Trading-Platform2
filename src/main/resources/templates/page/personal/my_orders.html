@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>我的订单</title>
+    <link rel="icon" href="/img/page_icon.png"/>
+    <link rel="stylesheet" href="/css/home_page/header_and_nav.css"/>
+    <style>
+        body { margin: 0; background: #f5f6f8; color: #252a31; font-family: "Microsoft YaHei", Arial, sans-serif; }
+        .page { width: 1120px; margin: 36px auto 80px; }
+        .page-title { margin: 0 0 20px; font-size: 28px; }
+        .order-card { background: #fff; border: 1px solid #e3e6eb; border-radius: 8px; padding: 20px 24px; margin-bottom: 14px; }
+        .order-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eceff3; padding-bottom: 14px; margin-bottom: 14px; }
+        .order-no { font-weight: 700; }
+        .meta { color: #667085; font-size: 14px; margin-top: 6px; }
+        .amount { color: #b21f24; font-size: 22px; font-weight: 700; }
+        .detail-link { display: inline-block; margin-top: 14px; color: #b21f24; text-decoration: none; }
+        .empty { background: #fff; padding: 56px; text-align: center; border-radius: 8px; color: #667085; }
+    </style>
+</head>
+<body>
+<header th:include="header :: copy"></header>
+<div th:include="short_nav_show :: short_nav_show" class="short_nav_show"></div>
+<nav th:include="my_nav :: my_nav" class="my_nav"></nav>
+<div th:include="personal_nav :: personal_nav" class="personal_nav"></div>
+
+<main class="page">
+    <h1 class="page-title">我的订单</h1>
+    <div class="empty" th:if="${#lists.isEmpty(orders)}">
+        暂无订单。完成购物车结算后，订单会显示在这里。
+    </div>
+    <article class="order-card" th:each="order : ${orders}">
+        <div class="order-head">
+            <div>
+                <div class="order-no" th:text="${order.orderNo}">订单编号</div>
+                <div class="meta">
+                    <span th:text="${#dates.format(order.modified, 'yyyy-MM-dd HH:mm')}">下单时间</span>
+                    <span>，状态：</span><span th:text="${order.status}">CREATED</span>
+                </div>
+            </div>
+            <div class="amount">￥<span th:text="${order.totalAmount}">0.00</span></div>
+        </div>
+        <div class="meta">面交地址：<span th:text="${order.address}">地址</span></div>
+        <a class="detail-link" th:href="@{/order_detail.do(orderId=${order.id})}">查看订单详情</a>
+    </article>
+</main>
+</body>
+</html>

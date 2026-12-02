@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>订单详情</title>
+    <link rel="icon" href="/img/page_icon.png"/>
+    <link rel="stylesheet" href="/css/home_page/header_and_nav.css"/>
+    <style>
+        body { margin: 0; background: #f5f6f8; color: #252a31; font-family: "Microsoft YaHei", Arial, sans-serif; }
+        .page { width: 1120px; margin: 36px auto 80px; }
+        .success { background: #fff; border-left: 6px solid #23824d; border-radius: 8px; padding: 24px 28px; margin-bottom: 18px; }
+        .success h1 { margin: 0 0 8px; font-size: 28px; color: #1d6b40; }
+        .summary { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; background: #fff; border-radius: 8px; padding: 24px 28px; margin-bottom: 18px; }
+        .label { color: #667085; font-size: 14px; }
+        .value { font-size: 18px; margin-top: 4px; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; }
+        th, td { padding: 15px 18px; border-bottom: 1px solid #eceff3; text-align: left; }
+        th { background: #f9fafb; color: #475467; font-weight: 600; }
+        .money { color: #b21f24; font-weight: 700; }
+        .actions { margin-top: 20px; }
+        .actions a { color: #b21f24; text-decoration: none; margin-right: 24px; }
+    </style>
+</head>
+<body>
+<header th:include="header :: copy"></header>
+<div th:include="short_nav_show :: short_nav_show" class="short_nav_show"></div>
+<nav th:include="my_nav :: my_nav" class="my_nav"></nav>
+<div th:include="personal_nav :: personal_nav" class="personal_nav"></div>
+
+<main class="page">
+    <section class="success">
+        <h1>订单提交成功</h1>
+        <div>库存、订单、商品明细和购买记录已在同一事务中完成写入。</div>
+    </section>
+
+    <section class="summary">
+        <div>
+            <div class="label">订单编号</div>
+            <div class="value" th:text="${order.orderNo}">订单编号</div>
+        </div>
+        <div>
+            <div class="label">订单状态</div>
+            <div class="value" th:text="${order.status}">CREATED</div>
+        </div>
+        <div>
+            <div class="label">下单时间</div>
+            <div class="value" th:text="${#dates.format(order.modified, 'yyyy-MM-dd HH:mm')}">时间</div>
+        </div>
+        <div>
+            <div class="label">订单金额</div>
+            <div class="value money">￥<span th:text="${order.totalAmount}">0.00</span></div>
+        </div>
+        <div style="grid-column: 1 / -1;">
+            <div class="label">面交地址</div>
+            <div class="value" th:text="${order.address}">地址</div>
+        </div>
+    </section>
+
+    <table>
+        <thead>
+        <tr>
+            <th>商品</th>
+            <th>成交单价</th>
+            <th>数量</th>
+            <th>小计</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="line : ${lines}">
+            <td th:text="${line.nameSnapshot}">商品名称</td>
+            <td>￥<span th:text="${line.priceSnapshot}">0.00</span></td>
+            <td th:text="${line.quantity}">1</td>
+            <td class="money">￥<span th:text="${line.subtotal}">0.00</span></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="actions">
+        <a th:href="@{/my_orders.do}">查看全部订单</a>
+        <a th:href="@{/shopping_cart.do}">返回购物车</a>
+    </div>
+</main>
+</body>
+</html>

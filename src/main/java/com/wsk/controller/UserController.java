@@ -5,6 +5,7 @@ import com.wsk.bean.GoodsCarBean;
 import com.wsk.bean.ShopInformationBean;
 import com.wsk.bean.UserWantBean;
 import com.wsk.config.FileConfig;
+import com.wsk.error.BaseException;
 import com.wsk.pojo.*;
 import com.wsk.response.BaseResponse;
 import com.wsk.service.*;
@@ -61,6 +62,8 @@ public class UserController {
     private ShopInformationService shopInformationService;
     @Resource
     private GoodsCarService goodsCarService;
+    @Resource
+    private OrderApplicationService orderApplicationService;
     @Resource
     private SpecificeService specificeService;
     @Resource
@@ -486,11 +489,15 @@ public class UserController {
             goodsCarBean.setId(goodsCar.getId());
             goodsCarBean.setQuantity(goodsCar.getQuantity());
             ShopInformation shopInformation = shopInformationService.selectByPrimaryKey(goodsCar.getSid());
+            if (shopInformation == null || !Integer.valueOf(1).equals(shopInformation.getDisplay())) {
+                continue;
+            }
             goodsCarBean.setName(shopInformation.getName());
             goodsCarBean.setRemark(shopInformation.getRemark());
             goodsCarBean.setImage(shopInformation.getImage());
             goodsCarBean.setPrice(shopInformation.getPrice().doubleValue());
             goodsCarBean.setSort(getSort(shopInformation.getSort()));
+            goodsCarBean.setStock(shopInformation.getQuantity());
             goodsCarBeans.add(goodsCarBean);
         }
         model.addAttribute("list", goodsCarBeans);
@@ -525,15 +532,15 @@ public class UserController {
         if (StringUtils.getInstance().isNullOrEmpty(userInformation)) {
             return BaseResponse.fail();
         }
-        int uid = userInformation.getId();
-        GoodsCar goodsCar = new GoodsCar();
-        goodsCar.setDisplay(1);
-        goodsCar.setModified(new Date());
-        goodsCar.setQuantity(1);
-        goodsCar.setUid(uid);
-        goodsCar.setSid(id);
-        int result = goodsCarService.insertSelective(goodsCar);
-        return BaseResponse.success();
+        try {
+            orderApplicationService.addToCart(userInformation.getId(), id);
+            return BaseResponse.success("已加入购物车");
+        } catch (BaseException e) {
+            return BaseResponse.fail(e.getMsg());
+        } catch (Exception e) {
+            log.error("加入购物车失败: uid={}, sid={}", userInformation.getId(), id, e);
+            return BaseResponse.fail("加入购物车失败，请稍后重试");
+        }
     }
 
 

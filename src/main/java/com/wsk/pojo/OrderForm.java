@@ -1,6 +1,7 @@
 package com.wsk.pojo;
 
 import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
 
 public class OrderForm implements Serializable {
@@ -15,6 +16,14 @@ public class OrderForm implements Serializable {
     private String address;
 
     private String context;
+
+    private String orderNo;
+
+    private BigDecimal totalAmount;
+
+    private String status;
+
+    private String idempotencyKey;
 
     public Integer getId() {
         return id;
@@ -62,5 +71,37 @@ public class OrderForm implements Serializable {
 
     public void setContext(String context) {
         this.context = context == null ? null : context.trim();
+    }
+
+    public String getOrderNo() {
+        return orderNo;
+    }
+
+    public void setOrderNo(String orderNo) {
+        this.orderNo = orderNo;
+    }
+
+    public BigDecimal getTotalAmount() {
+        return totalAmount;
+    }
+
+    public void setTotalAmount(BigDecimal totalAmount) {
+        this.totalAmount = totalAmount;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getIdempotencyKey() {
+        return idempotencyKey;
+    }
+
+    public void setIdempotencyKey(String idempotencyKey) {
+        this.idempotencyKey = idempotencyKey;
     }
 }

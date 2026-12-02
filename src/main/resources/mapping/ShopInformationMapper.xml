@@ -221,6 +221,16 @@
     </set>
     where id = #{id,jdbcType=INTEGER}
   </update>
+  <update id="decrementStock">
+    update <include refid="table"/>
+    set quantity = quantity - #{quantity,jdbcType=INTEGER},
+      sales = coalesce(sales, 0) + #{quantity,jdbcType=INTEGER},
+      modified = now()
+    where id = #{sid,jdbcType=INTEGER}
+      and display = 1
+      and quantity &gt;= #{quantity,jdbcType=INTEGER}
+      and uid &lt;&gt; #{buyerUid,jdbcType=INTEGER}
+  </update>
   <update id="updateByPrimaryKey" parameterType="com.wsk.pojo.ShopInformation" >
     update
     <include refid="table"/>

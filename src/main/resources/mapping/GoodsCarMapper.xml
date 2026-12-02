@@ -32,6 +32,41 @@
         where uid = #{uid,jdbcType=INTEGER} and display=1 order by id DESC
         limit 12
     </select>
+    <select id="selectByUidAndIdForUpdate" resultMap="BaseResultMap">
+        select
+        <include refid="all"/>
+        from
+        <include refid="table"/>
+        where uid = #{uid,jdbcType=INTEGER}
+        and id = #{id,jdbcType=INTEGER}
+        and display = 1
+        for update
+    </select>
+    <select id="selectByUidAndSidForUpdate" resultMap="BaseResultMap">
+        select
+        <include refid="all"/>
+        from
+        <include refid="table"/>
+        where uid = #{uid,jdbcType=INTEGER}
+        and sid = #{sid,jdbcType=INTEGER}
+        order by display desc, id desc
+        limit 1
+        for update
+    </select>
+    <select id="selectByUidAndIdsForUpdate" resultMap="BaseResultMap">
+        select
+        <include refid="all"/>
+        from
+        <include refid="table"/>
+        where uid = #{uid,jdbcType=INTEGER}
+        and display = 1
+        and id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id,jdbcType=INTEGER}
+        </foreach>
+        order by id
+        for update
+    </select>
     <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
         delete from
         <include refid="table"/>
@@ -112,6 +147,27 @@
             </if>
         </set>
         where id = #{id,jdbcType=INTEGER}
+    </update>
+    <update id="updateQuantityByUid" parameterType="com.wsk.pojo.GoodsCar">
+        update
+        <include refid="table"/>
+        set modified = #{modified,jdbcType=TIMESTAMP},
+        quantity = #{quantity,jdbcType=INTEGER},
+        display = #{display,jdbcType=INTEGER}
+        where id = #{id,jdbcType=INTEGER}
+        and uid = #{uid,jdbcType=INTEGER}
+    </update>
+    <update id="deactivateByUidAndIds">
+        update
+        <include refid="table"/>
+        set display = 0,
+        modified = now()
+        where uid = #{uid,jdbcType=INTEGER}
+        and display = 1
+        and id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id,jdbcType=INTEGER}
+        </foreach>
     </update>
     <update id="updateByPrimaryKey" parameterType="com.wsk.pojo.GoodsCar">
         update
